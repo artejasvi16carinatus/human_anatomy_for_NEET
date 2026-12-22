@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEET standing body atlas</title>
+<meta name="claude:search" content="An interactive human anatomy diagram for NEET biology revision. Switch skeleton, muscle, nerve and blood vessel layers on a standing body, tap parts for notes, and follow blood through the atria and ventricles of the heart.">
+<style>
+:root{--bg:#eef2f4;--card:#fff;--ink:#16263a;--mute:#566579;--skin:#dbe2e8;--bone:#a8905c;--mus:#b4545f;--ner:#c28a00;--art:#d12f2f;--vein:#2766c4;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a27;--card:#182536;--ink:#e8eef5;--mute:#9fb0c3;--skin:#27384d;--bone:#e3d2a5;--mus:#d9747e;--ner:#ffc93c;--art:#ff6b63;--vein:#66a3ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a27;--card:#182536;--ink:#e8eef5;--mute:#9fb0c3;--skin:#27384d;--bone:#e3d2a5;--mus:#d9747e;--ner:#ffc93c;--art:#ff6b63;--vein:#66a3ff;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:16px}h1,h2{font-family:Georgia,serif;margin:.4em 0}
+button{font:inherit;padding:6px 12px;border:2px solid var(--c,var(--mute));background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--c,var(--mute));color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:8px}.cols{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}.cols>*{flex:1 1 300px;min-width:0}
+svg{width:100%;max-height:85vh}.box{background:var(--card);border-radius:8px;padding:12px}
+#info{position:sticky;top:env(safe-area-inset-top,0);align-self:flex-start}
+.p{cursor:pointer}.p:hover,.p.on,.p:focus{filter:drop-shadow(0 0 4px var(--ink));outline:none}
+.flow{stroke-dasharray:7 3;animation:f 1s linear infinite}@keyframes f{to{stroke-dashoffset:-20}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+.muted{color:var(--mute);font-size:14px}li{margin:4px 0}
+</style></head><body><main>
+<h1>Standing body atlas</h1>
+<p class="muted">Front view, so the body’s right is on your left. Turn layers on or off, then tap a part. Simplified diagram: main structures only, not to scale.</p>
+<div class="row" id="tog"></div>
+<div class="cols"><svg id="body" viewBox="0 0 300 640" aria-label="Standing human body"></svg>
+<div class="box" id="info" aria-live="polite"><h2>Tap any part</h2><p>Its name and NEET notes appear here.</p></div></div>
+
+<h2>Heart: atria, ventricles and blood flow</h2>
+<div class="cols"><div><canvas id="hc" width="720" height="1000" style="width:100%;border-radius:8px" role="img" aria-label="Beating heart with blood cells moving through atria, ventricles and valves, with an ECG trace"></canvas>
+<div class="row"><button id="pp">Pause</button><label>Speed <input id="sp" type="range" min="0.05" max="1" step="0.05" value="0.25"></label></div>
+<p class="muted">Bright red is oxygenated blood; dark red is deoxygenated (textbooks often draw it blue). Speed 1 is real time at 75 beats a minute.</p></div>
+<div class="box"><ol>
+<li>Superior and inferior vena cava bring deoxygenated blood to the right atrium.</li>
+<li>It passes the tricuspid valve into the right ventricle.</li>
+<li>The pulmonary artery takes it through a semilunar valve to the lungs.</li>
+<li>Pulmonary veins return oxygenated blood to the left atrium.</li>
+<li>It passes the bicuspid (mitral) valve into the left ventricle, the thickest wall.</li>
+<li>The aorta carries it through a semilunar valve to the body.</li></ol>
+<p><b>Conduction:</b> SA node → AV node → AV bundle → bundle branches → Purkinje fibres.</p>
+<p><b>Numbers:</b> cardiac cycle 0.8 s, about 72 beats a minute, stroke volume about 70 mL, cardiac output about 5 L a minute.</p></div></div>
+
+<h2>Ready-made sources</h2><ul class="box"><li><a href="https://www.zygotebody.com/welcome" target="_blank" rel="noopener">Zygote Body</a>: 3D body you can peel layer by layer.</li><li><a href="https://anatomy.biodigital.com/right-first-rib" target="_blank" rel="noopener">BioDigital Human</a>: 3D structures you can select one by one (this link opens at a rib).</li><li><a href="https://schools.aglasem.com/4992" target="_blank" rel="noopener">NCERT Class 11 Biology chapters</a> (copy hosted by AglaSem): read chapters 15, 17 and 18.</li></ul>
+<h2>NEET revision notes</h2>
+<details class="box"><summary>Body fluids and circulation</summary><ul><li>Plasma is about 55% of blood. RBCs: 5–5.5 million per mm³. WBCs: 6000–8000 per mm³. Platelets: 1.5–3.5 lakh per mm³.</li><li>WBCs: neutrophils 60–65%, lymphocytes 20–25%, monocytes 6–8%, eosinophils 2–3%, basophils 0.5–1%.</li><li>Cycle of 0.8 s: atrial systole 0.1 s, ventricular systole 0.3 s, joint diastole 0.4 s.</li><li>Lub: AV valves close. Dub: semilunar valves close.</li><li>ECG: P is atrial depolarisation, QRS ventricular depolarisation, T ventricular repolarisation.</li><li>Disorders: hypertension (140/90 or higher), coronary artery disease, angina, heart failure.</li></ul></details>
+<details class="box"><summary>Locomotion and movement</summary><ul><li>A sarcomere lies between two Z lines. In contraction the I band and H zone shorten; the A band stays the same.</li><li>Ca²⁺ binds troponin, exposing actin sites for myosin heads; ATP powers the cycle.</li><li>Joints: fibrous (skull sutures), cartilaginous (between vertebrae), synovial.</li><li>Synovial: ball and socket (shoulder, hip), hinge (knee), pivot (atlas and axis), gliding (carpals), saddle (thumb).</li><li>Disorders: myasthenia gravis, muscular dystrophy, tetany, arthritis, osteoporosis, gout.</li></ul></details>
+<details class="box"><summary>Neural control</summary><ul><li>Resting potential: the Na⁺/K⁺ pump moves 3 Na⁺ out and 2 K⁺ in.</li><li>Impulse: Na⁺ entry depolarises; K⁺ exit repolarises.</li><li>Synapse: Ca²⁺ entry releases neurotransmitter from vesicles.</li><li>Forebrain: cerebrum, thalamus, hypothalamus. Midbrain: corpora quadrigemina. Hindbrain: pons, cerebellum, medulla.</li><li>Reflex arc: receptor, afferent neuron, interneuron, efferent neuron, effector.</li></ul></details>
+<h2>The 206 bones</h2><p class="box">Skull 22 (cranial 8, facial 14), ear ossicles 6, hyoid 1, vertebrae 26, sternum 1, ribs 24, pectoral girdle 4, arms 60, pelvic girdle 2, legs 60.</p>
+</main><script>
+const L={bone:['Skeleton','--bone'],mus:['Muscles','--mus'],ner:['Nerves','--ner'],art:['Arteries','--art'],vein:['Veins','--vein']};
+// layer, name, note, path, mirrored, filled
+const P=[
+['mus','Deltoid','Shoulder cap; raises the arm sideways.','M112 118Q88 118 87 160L101 155Z',1,1],
+['mus','Pectoralis major','Chest muscle; pulls the arm towards the body.','M147 125L112 122L103 155Q125 177 147 165Z',1,1],
+['mus','Biceps brachii','Flexes the elbow. Antagonist of the triceps.','M90 163Q80 195 82 222L93 220Q103 185 101 160Z',1,1],
+['mus','Forearm flexors','Bend the wrist and fingers.','M80 232Q70 260 68 300L77 302Q92 260 92 232Z',1,1],
+['mus','Rectus abdominis','Flexes the trunk.','M134 176H148V290L136 275Z',1,1],
+['mus','External oblique','Twists and side-bends the trunk.','M112 180L132 185L134 270L118 262Z',1,1],
+['mus','Quadriceps femoris','Four muscles that extend the knee.','M116 312Q101 370 120 425L136 425Q150 365 143 325Z',1,1],
+['mus','Tibialis anterior','Lifts the foot upwards at the ankle.','M118 460Q108 500 124 560L130 558Q134 500 130 460Z',1,1],
+['bone','Skull','22 bones: 8 cranial and 14 facial.','M150 22C112 22 122 70 134 76L139 92H161L166 76C178 70 188 22 150 22Z',0,0],
+['bone','Vertebral column','26 bones: 7 cervical, 12 thoracic, 5 lumbar, sacrum, coccyx.','M150 94V300',0,0],
+['bone','Ribs','12 pairs: 7 true, 3 false, 2 floating.','M148 130Q112 128 114 160M148 148Q108 148 111 181M148 166Q108 167 112 201M148 184Q113 187 118 216',1,0],
+['bone','Sternum','Flat breastbone on the front midline of the chest.','M146 120H154L152 182H148Z',0,1],
+['bone','Clavicle','Collar bone. With the scapula it forms the pectoral girdle.','M147 118Q130 108 104 120',1,0],
+['bone','Humerus','Upper arm bone. Its head fits the glenoid cavity of the scapula.','M103 126L87 226',1,0],
+['bone','Radius and ulna','Radius is on the thumb side, ulna on the little finger side.','M84 230L67 309M91 232L77 310',1,0],
+['bone','Hand bones','Each hand: 8 carpals, 5 metacarpals, 14 phalanges.','M70 315L52 346M72 316L62 354M75 317L72 355M78 316L82 348',1,0],
+['bone','Pelvic girdle','Two coxal bones, each made of ilium, ischium and pubis.','M147 275Q105 255 114 290L133 316L148 308',1,0],
+['bone','Femur','Thigh bone, the longest bone in the body.','M122 303L130 428',1,0],
+['bone','Patella','Kneecap.','M123 434a7 8 0 1 0 14 0a7 8 0 1 0-14 0',1,1],
+['bone','Tibia and fibula','Tibia is the larger, medial bone; fibula is lateral.','M130 446L129 576M121 450L121 572',1,0],
+['bone','Foot bones','Each foot: 7 tarsals, 5 metatarsals, 14 phalanges.','M126 580L104 606M128 580L116 610M130 580L128 610',1,0],
+['vein','Jugular vein','Drains the head into the superior vena cava.','M137 60L141 115L144 140',1,0],
+['vein','Arm veins','Return blood from the arm through the subclavian vein.','M66 310L90 220L106 135L144 140',1,0],
+['vein','Venae cavae','Superior drains the upper body; inferior drains the lower body. Both enter the right atrium.','M144 140V165M143 290V170',0,0],
+['vein','Leg veins','Femoral and iliac veins carry blood up to the inferior vena cava; valves stop backflow.','M118 575L135 420L129 310L143 290',1,0],
+['art','Aorta','Largest artery. Arches from the left ventricle and runs down the trunk.','M157 165V140Q165 122 169 145L156 185V288',0,0],
+['art','Carotid artery','Supplies the head and brain.','M157 138L156 90L164 55',0,0],
+['art','Carotid artery','Supplies the head and brain.','M155 138L144 90L136 55',0,0],
+['art','Arm arteries','Subclavian, then brachial, then radial and ulnar. The pulse is felt at the radial.','M157 135L110 130L96 220L72 308',1,0],
+['art','Leg arteries','Iliac, then femoral, then popliteal and tibial.','M153 288L134 312L140 420L127 575',1,0],
+['art','Heart','Lies between the lungs, tilted to the body’s left. See the chambers below.','M148 148Q168 135 176 160Q176 180 171 188Q146 178 143 162Z',0,1],
+['ner','Brain','Forebrain, midbrain, hindbrain. 12 pairs of cranial nerves.','M150 28C122 28 126 58 142 58L146 66H154L158 58C174 58 178 28 150 28Z',0,1],
+['ner','Spinal cord','Gives off 31 pairs of spinal nerves: 8 C, 12 T, 5 L, 5 S, 1 Co.','M150 66V250',0,0],
+['ner','Brachial plexus and arm nerves','Median, ulnar and radial nerves supply the arm and hand.','M150 100L112 132L93 200L75 312M112 132L86 228L80 312M112 132L100 190L66 305',1,0],
+['ner','Intercostal nerves','Run between the ribs.','M149 157Q125 155 115 170M149 193Q128 193 118 207',1,0],
+['ner','Femoral nerve','Supplies the front of the thigh.','M150 245L124 310L118 400',1,0],
+['ner','Sciatic and tibial nerves','Sciatic is the largest nerve. It runs down the back of the thigh.','M150 255L136 320L134 430L125 575',1,0],
+['mus','Sternocleidomastoid','Neck muscle; turns and bends the head.','M136 75L140 72L149 114L143 115Z',1,1],
+['mus','Trapezius','Mainly a back muscle; its upper edge shows at the neck. Moves the scapula.','M138 92L112 115L138 113Z',1,1],
+['mus','Sartorius','Longest muscle in the body; crosses hip and knee.','M113 300Q125 370 141 440L145 436Q132 365 118 298Z',1,1],
+['mus','Adductors','Pull the thigh towards the midline.','M146 312L148 385L135 345Z',1,1],
+['mus','Gastrocnemius','Calf muscle, mainly at the back; points the foot downwards.','M134 455Q150 490 135 530L132 500Z',1,1],
+['mus','Diaphragm','Dome-shaped muscle of breathing. It flattens on contraction, causing inspiration.','M112 205Q150 165 188 205',0,0],
+['bone','Mandible','Lower jaw, the only movable skull bone.','M134 68Q137 92 150 93Q163 92 166 68',0,0],
+['bone','Hyoid','Single U-shaped bone at the base of the buccal cavity.','M143 98Q150 105 157 98',0,0],
+['bone','Scapula','Flat triangular bone on the back, between the 2nd and 7th ribs.','M112 128L128 135L118 175Z',1,0],
+['ner','Vagus nerve','Cranial nerve X. Parasympathetic supply to heart, lungs and gut; slows the heart.','M145 66Q136 120 143 155Q146 200 148 235',1,0],
+['ner','Phrenic nerve','Arises from cervical nerves C3 to C5 and drives the diaphragm.','M148 105Q128 150 133 190',1,0],
+['ner','Common peroneal nerve','Branch of the sciatic; supplies the front and side of the leg.','M134 430L118 455L122 565',1,0],
+['art','Pulmonary arteries','Carry deoxygenated blood from the right ventricle to the lungs.','M153 158L150 138L125 150M150 138L180 145',0,0],
+['vein','Pulmonary veins','Carry oxygenated blood from the lungs to the left atrium.','M116 165L162 158M188 165L164 158',0,0],
+['art','Renal arteries','Carry blood to the kidneys for filtration.','M156 228H132M156 232H176',0,0],
+['vein','Renal veins','Return filtered blood to the inferior vena cava.','M132 236H143M176 240L143 236',0,0],
+['vein','Hepatic portal vein','Takes nutrient-rich blood from the intestine to the liver.','M160 260Q145 235 125 215',0,0]];
+const X={
+'Skull':'Cranial: frontal, 2 parietal, 2 temporal, occipital, sphenoid, ethmoid. Facial: 2 each of nasal, maxilla, zygomatic, lacrimal, palatine and inferior concha, plus mandible and vomer. The human skull is dicondylic (two occipital condyles).',
+'Vertebral column':'The first vertebra, the atlas, articulates with the occipital condyles. The spinal cord runs through the neural canal. It protects the cord, supports the head and gives attachment to ribs and back muscles.',
+'Ribs':'Each is bicephalic (two articulating surfaces at the back). True ribs: pairs 1 to 7. False (vertebrochondral): 8 to 10, joined to the 7th rib by hyaline cartilage. Floating: 11 and 12.',
+'Sternum':'With the ribs and thoracic vertebrae it forms the rib cage.',
+'Clavicle':'A long slender bone with two curvatures. It articulates with the acromion of the scapula.',
+'Scapula':'Its spine ends in the flat acromion. Below the acromion is the glenoid cavity, which takes the head of the humerus.',
+'Humerus':'Forms a ball and socket joint at the shoulder and a hinge joint at the elbow.',
+'Radius and ulna':'With the humerus they form the elbow. The olecranon of the ulna is the point of the elbow.',
+'Hand bones':'Carpals are wrist bones, metacarpals form the palm. The thumb has 2 phalanges and each finger has 3.',
+'Pelvic girdle':'The three bones fuse at the acetabulum, which takes the head of the femur. The two halves meet at the pubic symphysis, which contains fibrous cartilage.',
+'Femur':'Forms a ball and socket joint at the hip and a hinge joint at the knee.',
+'Patella':'A cup-shaped sesamoid bone covering the front of the knee.',
+'Tibia and fibula':'The tibia bears most of the body weight.',
+'Foot bones':'The big toe has 2 phalanges and each other toe has 3.',
+'Mandible':'Forms a synovial joint with the temporal bone.',
+'Hyoid':'Does not form a joint with any other bone; it supports the tongue.',
+'Deltoid':'Origin: clavicle, acromion and spine of scapula. Insertion: humerus. Nerve: axillary.',
+'Pectoralis major':'Origin: clavicle, sternum and rib cartilages. Insertion: humerus. Nerves: pectoral.',
+'Biceps brachii':'Origin: scapula. Insertion: radius. Nerve: musculocutaneous. It also turns the palm upwards. Skeletal muscle: striated and voluntary.',
+'Forearm flexors':'Origin: mostly the lower humerus, radius and ulna. Insertion: wrist and finger bones. Nerves: median and ulnar.',
+'Rectus abdominis':'Origin: pubis. Insertion: ribs 5 to 7 and sternum. Nerves: lower thoracic.',
+'External oblique':'Origin: lower eight ribs. Insertion: iliac crest and midline of abdomen. Nerves: lower thoracic.',
+'Quadriceps femoris':'Parts: rectus femoris and three vasti. Insertion: tibia, through the patella. Nerve: femoral.',
+'Tibialis anterior':'Origin: tibia. Insertion: inner side of the foot. Nerve: deep peroneal.',
+'Sternocleidomastoid':'Origin: sternum and clavicle. Insertion: mastoid process of temporal bone. Nerve: accessory (cranial XI).',
+'Trapezius':'Origin: occipital bone and thoracic spines. Insertion: clavicle and scapula. Nerve: accessory (cranial XI).',
+'Sartorius':'Origin: hip bone. Insertion: upper inner tibia. Nerve: femoral.',
+'Adductors':'Origin: pubis and ischium. Insertion: femur. Nerve: mainly obturator.',
+'Gastrocnemius':'Origin: lower femur. Insertion: heel bone through the Achilles tendon. Nerve: tibial.',
+'Diaphragm':'Contraction lengthens the chest from top to bottom (NCERT calls this the antero-posterior axis). Lung pressure falls below atmospheric and air enters. Nerve: phrenic.',
+'Brain':'Protected by the skull and three meninges: dura mater, arachnoid and pia mater. Medulla controls respiration, heart reflexes and gastric secretion. Hypothalamus controls temperature, hunger and thirst. Cerebellum integrates balance information.',
+'Spinal cord':'Grey matter is inside and white matter outside. Dorsal root is sensory and ventral root is motor. It is the centre for many reflexes.',
+'Brachial plexus and arm nerves':'Roots: C5 to T1. Spinal nerves are mixed, with sensory and motor fibres.',
+'Intercostal nerves':'These are the front branches of thoracic spinal nerves. They supply the intercostal muscles used in breathing.',
+'Femoral nerve':'Roots: L2 to L4. It carries the motor path of the knee jerk reflex.',
+'Sciatic and tibial nerves':'Sciatic roots: L4 to S3. It divides into tibial and common peroneal nerves.',
+'Vagus nerve':'Part of the autonomic (parasympathetic) system. It lowers heart rate and cardiac output.',
+'Phrenic nerve':'It is the only motor supply to the diaphragm.',
+'Common peroneal nerve':'It winds round the neck of the fibula, where it is easily injured.',
+'Jugular vein':'Carries deoxygenated blood. Veins have thinner walls and wider lumens than arteries.',
+'Arm veins':'They have valves that keep blood moving towards the heart.',
+'Venae cavae':'They carry deoxygenated blood into the right atrium.',
+'Leg veins':'Muscle contraction helps push blood upwards. Valves prevent backflow.',
+'Aorta':'Part of systemic circulation. Its wall has tunica intima, media and externa. The semilunar valve at its start prevents backflow.',
+'Carotid artery':'Carries oxygenated blood. Carotid bodies and the aortic arch have receptors that sense carbon dioxide and hydrogen ions.',
+'Arm arteries':'Thick muscular walls withstand high pressure.',
+'Leg arteries':'They branch from the abdominal aorta.',
+'Heart':'Mesodermal in origin and about the size of a clenched fist. Covered by a double pericardium with pericardial fluid. Myogenic: the SA node starts each beat.',
+'Pulmonary arteries':'Part of pulmonary circulation. These arteries carry deoxygenated blood.',
+'Pulmonary veins':'These veins carry oxygenated blood.',
+'Renal arteries':'They supply the kidneys, which receive about a fifth of cardiac output.',
+'Renal veins':'Blood here has less urea than blood in the renal arteries.',
+'Hepatic portal vein':'A portal system joins two capillary beds: intestine and liver.'};
+const NS='http://www.w3.org/2000/svg',svg=document.getElementById('body'),G={};
+function el(t,a,to){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);to.appendChild(e);return e}
+el('path',{fill:'var(--skin)',d:'M150 14C112 14 118 74 138 88V106Q94 108 85 135L73 225L56 305L45 345L60 362L85 350L90 315L108 235L112 185L118 260Q100 300 106 360L116 440Q105 490 118 570L97 610L134 618L142 575L145 440L150 330L155 440L158 575L166 618L203 610L182 570Q195 490 184 440L194 360Q200 300 182 260L188 185L192 235L210 315L215 350L240 362L255 345L244 305L227 225L215 135Q206 108 162 106V88C182 74 188 14 150 14Z'},svg);
+for(const k of ['mus','bone','vein','art','ner'])G[k]=el('g',{},svg);
+for(const [k,n,note,d,m,fill] of P){const c=`var(${L[k][1]})`;
+for(let i=0;i<=m;i++){const e=el('path',{d,class:'p'+(!fill&&(k=='art'||k=='vein')?' flow':''),fill:fill?c:'none',stroke:c,'stroke-width':fill?1:k=='ner'?2:4,'stroke-linecap':'round','fill-opacity':k=='mus'?.6:.9},G[k]);
+if(i)e.setAttribute('transform','matrix(-1 0 0 1 300 0)');else{e.setAttribute('tabindex',0);e.setAttribute('aria-label',n)}
+const show=()=>{svg.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));e.classList.add('on');document.getElementById('info').innerHTML=`<h2>${n}</h2><p>${note}</p>${X[n]?'<h3>NEET and anatomy points</h3><ul>'+X[n].split(/\. (?=[A-Z])/).map(s=>'<li>'+s.replace(/\.$/,'')+'</li>').join('')+'</ul>':''}<p class="muted">${L[k][0]}</p>`};
+e.onclick=show;e.onfocus=show}}
+for(const k in L){const b=document.createElement('button');b.textContent=L[k][0];b.style.setProperty('--c',`var(${L[k][1]})`);
+const set=v=>{b.setAttribute('aria-pressed',v);G[k].style.display=v?'':'none'};b.onclick=()=>set(b.getAttribute('aria-pressed')!='true');set(k!='mus'&&k!='ner');document.getElementById('tog').appendChild(b)}
+</script>
+<script>
+(()=>{const c=document.getElementById('hc'),x=c.getContext('2d');x.scale(2,2);
+const S=[[[[80,10],[80,110],[110,150]],[[110,150],[118,205],[125,275]],[[125,275],[175,220],[160,105]],[[160,105],[150,45],[5,60]]],
+[[[355,150],[300,140],[250,150]],[[250,150],[240,205],[235,280]],[[235,280],[190,225],[200,110]],[[200,110],[215,0],[355,45]]]],IVC=[[65,420],[40,200],[110,150]];
+const at=(p,t)=>[0,1].map(i=>(1-t)*(1-t)*p[0][i]+2*t*(1-t)*p[1][i]+t*t*p[2][i]);
+const cells=[];for(let i=0;i<260;i++)cells.push({s:i%2,k:Math.floor(Math.random()*4),t:Math.random(),j:Math.random()*6.28,r:Math.sqrt(Math.random()),low:Math.random()<.5,o:Math.random()*14-7});
+let time=0,last=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pp=document.getElementById('pp'),sp=document.getElementById('sp');pp.textContent=run?'Pause':'Play';pp.onclick=()=>{run=!run;pp.textContent=run?'Pause':'Play'};
+const bump=(u,a,b)=>u>a&&u<b?Math.sin((u-a)/(b-a)*Math.PI):0;
+const ecg=u=>6*bump(u,0,.09)-5*bump(u,.1,.125)+32*bump(u,.12,.16)-9*bump(u,.155,.185)+10*bump(u,.3,.44);
+function blob(cx,cy,rx,ry,col){const g=x.createRadialGradient(cx,cy,5,cx,cy,ry);g.addColorStop(0,col+'55');g.addColorStop(1,col+'cc');x.fillStyle=g;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill();x.lineWidth=7;x.strokeStyle='#b85a62';x.stroke()}
+const cl=n=>Math.max(0,Math.min(1,n)),ramp=(u,a,b)=>cl((u-a)/(b-a)),avO=u=>u<.25?1-ramp(u,.09,.12):ramp(u,.42,.46),slO=u=>ramp(u,.13,.16)*(1-ramp(u,.38,.41));
+function stroke(col,w,f){x.strokeStyle=col;x.lineWidth=w;x.beginPath();f();x.stroke()}
+function av(px,py,o,v,n){for(const d of[-1,1]){const tx=px+d*16*o,ty=py+4+24*o;stroke('#ffd9c4aa',1,()=>{for(const k of[6,16]){x.moveTo(tx,ty);x.lineTo(px+d*k,py+70*v)}});stroke('#c9717a',7,()=>{x.moveTo(px+d*16,py+80*v);x.lineTo(px+d*11,py+68*v)});stroke('#ffe3d0',4,()=>{x.moveTo(px+d*24,py);x.quadraticCurveTo(px+d*(12+10*o),py-3+14*o,tx,ty)})}if(n==3)stroke('#ffe3d077',3,()=>{x.moveTo(px,py-6);x.lineTo(px,py+2+18*o)})}
+function sl(px,py,o){for(const d of[-1,1])stroke('#ffe3d0',3,()=>{x.moveTo(px+d*16,py);x.quadraticCurveTo(px+d*(10+6*o),py+13-22*o,px+d*13*o,py+4-22*o)})}
+function spark(px,py,on){x.fillStyle=on?'#ffe600':'#8a7a20';x.beginPath();x.arc(px,py,on?7:4,0,7);x.fill()}
+function wires(u){stroke('#b85a62',10,()=>{x.moveTo(180,185);x.lineTo(180,335)});const seg=(a,b,f)=>stroke(u>=a&&u<b?'#ffe600':'#ffe60033',2,f);seg(.02,.1,()=>{x.moveTo(85,122);x.quadraticCurveTo(130,150,170,178)});seg(.11,.15,()=>{x.moveTo(170,178);x.lineTo(180,195);x.lineTo(180,325)});seg(.13,.2,()=>{x.moveTo(180,325);x.quadraticCurveTo(140,345,95,295);x.moveTo(180,325);x.quadraticCurveTo(220,350,268,295)});spark(85,122,u<.05);spark(170,178,u>=.07&&u<.12);x.fillStyle='#ffe600';x.font='12px system-ui';x.fillText('SA node',40,118);x.fillText('AV node',180,172)}
+function draw(now){const dt=Math.min(.05,(now-last)/1000||0)*(run?+sp.value:0);last=now;time+=dt;
+const u=time%.8,as=u<.1,vs=u>=.1&&u<.4,a=1-.18*bump(u,0,.13),v=1-.2*bump(u,.1,.42);
+x.fillStyle='#17090c';x.fillRect(0,0,360,500);x.lineCap='round';
+S.forEach((s,i)=>[...s,...(i?[]:[IVC])].forEach(p=>{x.strokeStyle=i?'#e8323355':'#7c1c3c88';x.lineWidth=26;x.beginPath();x.moveTo(...p[0]);x.quadraticCurveTo(...p[1],...p[2]);x.stroke()}));
+blob(110,150,44*a,38*a,'#7c1c3c');blob(250,150,44*a,38*a,'#d8262c');blob(125,265,50*v,70*v,'#7c1c3c');blob(235,270,52*v,75*v,'#d8262c');x.lineWidth=6;x.strokeStyle='#b85a62';x.beginPath();x.ellipse(235,270,60*v,83*v,0,0,7);x.stroke();
+for(const q of cells){const open=q.k==1?avO(u)>.5:q.k==2?slO(u)>.5:true;
+if(q.t<1&&(open||q.t>.5))q.t=Math.min(1,q.t+dt*[1.3,3,3.6,1.6][q.k]*(q.k==1&&as?1.6:1));
+if(q.t>=1){const next=(q.k+1)%4,go=next==1?avO(u)>.5:next==2?slO(u)>.5:true;if(go&&Math.random()<dt*(next==3||next==0?60:9)){q.k=next;q.t=0;if(!next)q.low=Math.random()<.5}}
+const path=!q.s&&!q.k&&q.low?IVC:S[q.s][q.k];let[px,py]=at(path,q.t);
+const pool=q.k==0?Math.max(0,q.t-.7)/.3:q.k==1?q.t:q.k==2?Math.max(0,1-q.t*3):0,w=(q.k==0||(q.k==1&&q.t<.3))?26*a:30*v;
+px+=Math.cos(q.j+time*3)*q.r*w*pool+q.o*(1-pool);py+=Math.sin(q.j+time*3)*q.r*w*pool;
+x.fillStyle=q.s?'#ff4a45':'#a3264c';x.beginPath();x.ellipse(px,py,5,3.5,q.j+time*2,0,7);x.fill();x.fillStyle='#0004';x.beginPath();x.arc(px,py,1.5,0,7);x.fill()}
+av(118,198,avO(u),v,3);av(241,198,avO(u),v,2);sl(157,190,slO(u));sl(207,193,slO(u));x.textAlign='center';wires(u);x.fillStyle='#ffd9c4';x.font='12px system-ui';x.fillText('AV valves '+(avO(u)>.5?'open':'closed')+', semilunar valves '+(slO(u)>.5?'open':'closed'),180,440);
+x.fillStyle='#fff';x.font='13px system-ui';x.textAlign='center';[['Right atrium',105,120],['Left atrium',260,120],['Right ventricle',100,350],['Left ventricle',260,362],['SVC',45,15],['IVC',30,400],['To lungs',35,40],['From lungs',325,185],['Aorta',320,20]].forEach(l=>x.fillText(...l));
+x.font='bold 15px system-ui';x.fillText(as?'Atrial systole':vs?(u<.15?'Ventricular systole: pressure building':'Ventricular systole: ejection'):'Joint diastole',180,400);x.font='13px system-ui';x.fillText(u>=.12&&u<.22?'“Lub”: AV valves close':u>=.4&&u<.5?'“Dub”: semilunar valves close':'',180,420);
+x.strokeStyle='#5dff9a';x.lineWidth=2;x.beginPath();for(let i=0;i<=360;i++){const y=475-ecg((((time-(360-i)/200)%.8)+.8)%.8);i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();x.fillText('ECG',20,450);
+requestAnimationFrame(draw)}requestAnimationFrame(draw)})();
+</script></body></html>
